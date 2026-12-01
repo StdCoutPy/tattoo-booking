@@ -57,13 +57,9 @@
           <input type="text" id="inp-specialty" placeholder="Например: Графика, Реализм, Микрореализм" class="w-full bg-[#0D0D0D] border border-[#3A3A3A] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#C5A880]" />
         </div>
 
-        <div>
-          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Ссылка на главное фото (аватар)</label>
-          <input type="url" id="inp-avatar" placeholder="https://ibb.co..." class="w-full bg-[#0D0D0D] border border-[#3A3A3A] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#C5A880]" />
-        </div>
 
         <div>
-          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Фото работ в портфолио (каждая ссылка с новой строки)</label>
+          <label class="block text-xs uppercase tracking-wider text-gray-400 mb-1">Фото работ (каждая ссылка с новой строки; 1-я ссылка - главное фото)</label>
           <textarea id="inp-photos" rows="4" placeholder="https://ibb.cowork1.jpg&#10;https://ibb.cowork2.jpg" class="w-full bg-[#0D0D0D] border border-[#3A3A3A] px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#C5A880]"></textarea>
         </div>
 
@@ -127,10 +123,9 @@
         pubLink.classList.remove("hidden");
 
         // Заполняем форму профиля
-        document.getElementById("inp-name").value = master.name || "";
+        document.getElementById("inp-name").value = master.master_name || "";
         document.getElementById("inp-company").value = master.company_name || "";
         document.getElementById("inp-specialty").value = master.specialty || "";
-        document.getElementById("inp-avatar").value = master.avatar_url || "";
         document.getElementById("inp-photos").value = Array.isArray(master.photos) ? master.photos.join("\n") : "";
 
         // Отрисовываем записи
@@ -187,7 +182,6 @@
             name: document.getElementById("inp-name").value.trim(),
             company_name: document.getElementById("inp-company").value.trim(),
             specialty: document.getElementById("inp-specialty").value.trim(),
-            avatar_url: document.getElementById("inp-avatar").value.trim(),
             photos: photosArray
           })
         });

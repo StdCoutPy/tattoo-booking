@@ -257,7 +257,7 @@ function renderTimeSlots(dateStr, bookedSlots) {
 // 5. ЗАГРУЗКА ДАННЫХ МАСТЕРА, КОМПАНИИ, ФОТО И СЛОТОВ
 async function loadPageData() {
   try {
-    const masterRes = await supabaseFetch(`/rest/v1/public_masters?id=eq.${currentMasterId}&select=date,time`);
+    const masterRes = await supabaseFetch(`/rest/v1/public_masters?id=eq.${currentMasterId}&select=*`);
     const masters = masterRes.ok ? await masterRes.json() : [];
 
     if (!masters || masters.length === 0) {

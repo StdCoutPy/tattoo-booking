@@ -60,7 +60,7 @@
             }
 
             try {
-                const path = `/rest/v1/masters?studio_slug=eq.${studioSlug}&select=*`;
+                const path = `/rest/v1/public_masters?studio_slug=eq.${encodeURIComponent(studioSlug)}&select=*`;
                 const res = await fetch(`${YC_PROXY_URL}?target=${encodeURIComponent(path)}`, {
                     headers: { 'apikey': SUPABASE_KEY }
                 });

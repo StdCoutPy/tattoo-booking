@@ -257,7 +257,7 @@ function renderTimeSlots(dateStr, bookedSlots) {
 // 5. ЗАГРУЗКА ДАННЫХ МАСТЕРА, КОМПАНИИ, ФОТО И СЛОТОВ
 async function loadPageData() {
   try {
-    const masterRes = await supabaseFetch(`/rest/v1/masters?id=eq.${currentMasterId}&select=*`);
+    const masterRes = await supabaseFetch(`/rest/v1/public_masters?id=eq.${currentMasterId}&select=date,time`);
     const masters = masterRes.ok ? await masterRes.json() : [];
 
     if (!masters || masters.length === 0) {
@@ -304,7 +304,7 @@ async function loadPageData() {
     }
 
     // Загружаем занятые слоты
-    const response = await supabaseFetch(`/rest/v1/bookings?master_id=eq.${currentMasterId}&select=date,time`);
+    const response = await supabaseFetch(`/rest/v1/public_booked_slots?master_id=eq.${currentMasterId}&select=date,time`);
     const bookedSlots = response.ok ? await response.json() : [];
     initDynamicCalendar(bookedSlots);
   } catch (err) {

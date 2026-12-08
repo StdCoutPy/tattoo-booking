@@ -291,13 +291,13 @@ async function loadPageData() {
       document.title = `${masterData.company_name} — Запись на сеанс`;
     }
     // Если мастер привязан к студии — показываем кнопку возврата на витрину студии
-if (master.studio_slug) {
-  const backBtn = document.getElementById("back-to-studio-btn");
-  if (backBtn) {
-    backBtn.href = `studio.html?studio=${encodeURIComponent(master.studio_slug)}`;
-    backBtn.classList.remove("hidden");
-  }
-}
+    if (masterData.studio_slug) {
+      const backBtn = document.getElementById("back-to-studio-btn");
+      if (backBtn) {
+        backBtn.href = `studio.html?studio=${encodeURIComponent(masterData.studio_slug)}`;
+        backBtn.classList.remove("hidden");
+      }
+    }
     // Подставляем имя мастера в заголовок портфолио
     const portfolioTitle = document.getElementById('portfolio-title') || document.querySelector('#gallery h2');
     if (portfolioTitle) {

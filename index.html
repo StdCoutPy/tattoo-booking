@@ -124,6 +124,20 @@
                 Отправить заявку мастеру
             </button>
         </form>
+        <!-- Согласие на обработку ПДн (152-ФЗ) -->
+<label class="flex items-start gap-2.5 mt-3 cursor-pointer text-left select-none">
+  <input
+    type="checkbox"
+    id="pdn-consent"
+    required
+    checked
+    class="mt-0.5 w-4 h-4 accent-[#C5A880] bg-[#0D0D0D] border-[#3A3A3A] rounded cursor-pointer shrink-0"
+  />
+  <span class="text-[11px] leading-snug text-gray-400">
+    Я даю <a href="privacy.html#consent" target="_blank" class="text-[#C5A880] underline hover:text-white">согласие на обработку персональных данных</a>
+    и принимаю условия <a href="privacy.html" target="_blank" class="text-[#C5A880] underline hover:text-white">Политики конфиденциальности</a>.
+  </span>
+</label>
     </section>
 
     <!-- ПОДВАЛ (FOOTER) -->

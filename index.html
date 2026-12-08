@@ -281,14 +281,7 @@ async function loadPageData() {
     }
 
     const masterData = masters[0];
-    // Если мастер привязан к студии — показываем кнопку возврата на витрину студии
-    if (master.studio_slug) {
-    const backBtn = document.getElementById("back-to-studio-btn");
-        if (backBtn) {
-        backBtn.href = `studio.html?studio=${encodeURIComponent(master.studio_slug)}`;
-        backBtn.classList.remove("hidden");
-    }
-    }
+
     // Подставляем название компании вместо INK & GOLD
     if (masterData.company_name) {
       const logoEl = document.getElementById('company-logo') || document.querySelector('nav .serif-title');
@@ -334,6 +327,14 @@ async function loadPageData() {
     initDynamicCalendar([]);
   }
 }
+// Если мастер привязан к студии — показываем кнопку возврата на витрину студии
+    if (master.studio_slug) {
+    const backBtn = document.getElementById("back-to-studio-btn");
+        if (backBtn) {
+        backBtn.href = `studio.html?studio=${encodeURIComponent(master.studio_slug)}`;
+        backBtn.classList.remove("hidden");
+    }
+    }
 
 loadPageData();
 

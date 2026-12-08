@@ -327,14 +327,7 @@ async function loadPageData() {
     initDynamicCalendar([]);
   }
 }
-// Если мастер привязан к студии — показываем кнопку возврата на витрину студии
-    if (master.studio_slug) {
-    const backBtn = document.getElementById("back-to-studio-btn");
-        if (backBtn) {
-        backBtn.href = `studio.html?studio=${encodeURIComponent(master.studio_slug)}`;
-        backBtn.classList.remove("hidden");
-    }
-    }
+
 
 loadPageData();
 

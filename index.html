@@ -78,8 +78,12 @@
             <h2 class="serif-title text-4xl font-light text-white">Онлайн Бронирование Сеанса</h2>
             <p class="text-sm text-gray-400 font-light">Выберите желаемые параметры, система автоматически подберет свободные окна.</p>
         </div>
+        <!-- Общий контейнер на 2 колонки: слева форма (7 колонок), справа шпаргалка (5 колонок) -->
+<div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-        <form class="space-y-8 bg-[#202020] border border-[#2C2C2C] p-8 md:p-12">
+  <!-- Левая колонка: ваша существующая форма записи -->
+  <div class="lg:col-span-7">
+    <form class="space-y-8 bg-[#202020] border border-[#2C2C2C] p-8 md:p-12">
             <!-- Поля ввода -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
@@ -142,6 +146,42 @@
   </span>
 </label>
         </form>
+  </div>
+
+  <!-- Правая колонка: компактная плашка-ориентир по времени -->
+  <aside class="lg:col-span-5 bg-[#141414] border border-[#2C2C2C] p-6 space-y-5">
+    <div class="border-b border-[#2C2C2C] pb-3">
+      <span class="block text-[10px] uppercase tracking-[0.25em] text-[#C5A880] mb-1">Памятка клиенту</span>
+      <h3 class="serif text-xl text-white font-semibold">Сколько ячеек выбрать?</h3>
+    </div>
+
+    <ul class="space-y-3 text-xs">
+      <li class="flex justify-between items-center border-b border-[#2C2C2C]/60 pb-2.5">
+        <span class="text-gray-300">Пирсинг (нос, ухо, бровь) / Консультация</span>
+        <span class="text-[#C5A880] font-semibold whitespace-nowrap ml-3">1 ячейка (1 ч)</span>
+      </li>
+      <li class="flex justify-between items-center border-b border-[#2C2C2C]/60 pb-2.5">
+        <span class="text-gray-300">Мини-тату / Надпись до 10 см</span>
+        <span class="text-[#C5A880] font-semibold whitespace-nowrap ml-3">1–2 ячейки</span>
+      </li>
+      <li class="flex justify-between items-center border-b border-[#2C2C2C]/60 pb-2.5">
+        <span class="text-gray-300">Средний проект (предплечье, голень)</span>
+        <span class="text-[#C5A880] font-semibold whitespace-nowrap ml-3">3–4 ячейки</span>
+      </li>
+      <li class="flex justify-between items-center border-b border-[#2C2C2C]/60 pb-2.5">
+        <span class="text-gray-300">Крупный сеанс (спина, грудь, рукав)</span>
+        <span class="text-[#C5A880] font-semibold whitespace-nowrap ml-3">5–8 ячеек</span>
+      </li>
+    </ul>
+
+    <p class="text-[11px] text-gray-500 leading-relaxed">
+      * Выбирайте ячейки подряд. Если сомневаетесь в длительности — берите с запасом, мастер скорректирует время при подтверждении в Telegram.
+    </p>
+  </aside>
+
+</div>
+
+
 
     </section>
 

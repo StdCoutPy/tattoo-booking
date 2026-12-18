@@ -241,13 +241,31 @@ function initDynamicCalendar(bookedSlots) {
     if (i === 0) dayCard.click();
   }
 }
+const MAX_SLOTS = 8;
+let selectedTimes = [];
 
-// 4. ГЕНЕРАЦИЯ ЧАСОВЫХ СЛОТОВ (С 10:00 ДО 20:00)
+// 4. ГЕНЕРАЦИЯ ЧАСОВЫХ СЛОТОВ (С 10:00 ДО 20:00) — МУЛЬТИВЫБОР ДО 8 ЯЧЕЕК
 function renderTimeSlots(dateStr, bookedSlots) {
   const timeContainer = document.querySelector('#booking .flex.flex-wrap') || document.querySelector('#booking .flex');
   if (!timeContainer) return;
   timeContainer.innerHTML = "";
   timeContainer.className = "flex flex-wrap gap-2 mt-2";
+
+  // Сбрасываем выбранное время при смене даты
+  selectedTimes = [];
+
+  // Создаём или очищаем строку-подсказку под кнопками времени
+  let summaryEl = document.getElementById('selected-slots-summary');
+  if (!summaryEl) {
+    summaryEl = document.createElement('p');
+    summaryEl.id = 'selected-slots-summary';
+    summaryEl.className = "text-xs text-[#C5A880] mt-2 w-full";
+    timeContainer.after(summaryEl);
+  }
+  summaryEl.textContent = "";
+
+  const defaultClass = "border border-[#3A3A3A] hover:border-white px-4 py-2 text-xs uppercase tracking-wider text-gray-400 hover:text-white transition-all";
+  const activeClass = "border border-[#C5A880] px-4 py-2 text-xs uppercase tracking-wider bg-[#C5A880]/10 text-[#C5A880] font-bold transition-all";
 
   for (let hour = 10; hour <= 20; hour++) {
     const timeStr = `${hour}:00`;
@@ -260,19 +278,36 @@ function renderTimeSlots(dateStr, bookedSlots) {
       btn.innerText = `${timeStr} (Занято)`;
       btn.disabled = true;
     } else {
-      btn.className = "border border-[#3A3A3A] hover:border-white px-4 py-2 text-xs uppercase tracking-wider text-gray-400 hover:text-white transition-all";
+      btn.className = defaultClass;
       btn.innerText = timeStr;
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#booking button[type="button"]').forEach(b => {
-          if (!b.disabled) b.className = "border border-[#3A3A3A] hover:border-white px-4 py-2 text-xs uppercase tracking-wider text-gray-400 hover:text-white";
-        });
-        btn.className = "border border-[#C5A880] px-4 py-2 text-xs uppercase tracking-wider bg-[#C5A880]/10 text-[#C5A880] font-bold";
-        selectedTime = timeStr;
+        const idx = selectedTimes.indexOf(timeStr);
+
+        if (idx > -1) {
+          // Снимаем выделение, если ячейка уже выбрана
+          selectedTimes.splice(idx, 1);
+          btn.className = defaultClass;
+        } else {
+          // Проверяем лимит 8 ячеек
+          if (selectedTimes.length >= MAX_SLOTS) {
+            alert(`Можно выбрать максимум ${MAX_SLOTS} ячеек времени за одну запись.`);
+            return;
+          }
+          selectedTimes.push(timeStr);
+          selectedTimes.sort((a, b) => parseInt(a) - parseInt(b));
+          btn.className = activeClass;
+        }
+
+        // Обновляем подсказку под слотами
+        summaryEl.textContent = selectedTimes.length > 0
+          ? `Выбрано ячеек: ${selectedTimes.length} из ${MAX_SLOTS} (${selectedTimes.join(', ')})`
+          : "";
       });
     }
     timeContainer.appendChild(btn);
   }
 }
+
 
 // 5. ЗАГРУЗКА ДАННЫХ МАСТЕРА, КОМПАНИИ, ФОТО И СЛОТОВ
 async function loadPageData() {
@@ -342,8 +377,7 @@ async function loadPageData() {
 
 
 loadPageData();
-
-// 6. ОТПРАВКА ФОРМЫ ЗАПИСИ
+// 6. ОТПРАВКА ФОРМЫ ЗАПИСИ (ПОДДЕРЖКА ДО 8 ЯЧЕЕК)
 const bookingForm = document.querySelector('#booking form');
 if (bookingForm) {
   bookingForm.addEventListener('submit', async (e) => {
@@ -352,8 +386,8 @@ if (bookingForm) {
     const phoneInput = bookingForm.querySelector('input[type="tel"]').value.trim();
     const noteInput = bookingForm.querySelector('textarea') ? bookingForm.querySelector('textarea').value.trim() : "";
 
-    if (!nameInput || !phoneInput || !selectedDate || !selectedTime) {
-      alert("Пожалуйста, заполните все поля и выберите Дату и Время сеанса.");
+    if (!nameInput || !phoneInput || !selectedDate || selectedTimes.length === 0) {
+      alert("Пожалуйста, заполните все поля и выберите Дату и хотя бы одну ячейку времени.");
       return;
     }
 
@@ -361,14 +395,19 @@ if (bookingForm) {
     submitBtn.innerText = "ОТПРАВЛЯЕМ ЗАЯВКУ...";
     submitBtn.disabled = true;
 
-    const payload = {
+    const timesFormatted = selectedTimes.join(', ');
+    const fullNote = selectedTimes.length > 1
+      ? `[Сеанс: ${selectedTimes.length} ч. — ${timesFormatted}] ${noteInput}`.trim()
+      : noteInput;
+
+    const payload = selectedTimes.map(timeSlot => ({
       name: nameInput,
       phone: phoneInput,
       date: String(selectedDate).trim(),
-      time: String(selectedTime).trim(),
-      note: noteInput,
+      time: String(timeSlot).trim(),
+      note: fullNote,
       master_id: currentMasterId
-    };
+    }));
 
     try {
       const response = await supabaseFetch(`/rest/v1/bookings`, {
@@ -381,8 +420,11 @@ if (bookingForm) {
       });
 
       if (response.ok) {
-        alert(`Успешно записано! Дата: ${selectedDate}, Время: ${selectedTime}.`);
+        alert(`Успешно записано! Дата: ${selectedDate}, Время: ${timesFormatted}.`);
         bookingForm.reset();
+        selectedTimes = [];
+        const summaryEl = document.getElementById('selected-slots-summary');
+        if (summaryEl) summaryEl.textContent = "";
         submitBtn.innerText = "УСПЕШНО ЗАПИСАНО";
         submitBtn.className = "w-full bg-green-600 text-white font-semibold text-xs uppercase tracking-[0.2em] py-4";
         submitBtn.disabled = false;
@@ -399,6 +441,7 @@ if (bookingForm) {
     }
   });
 }
+
             </script>
 
 
